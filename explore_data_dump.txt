@@ -37,3 +37,163 @@ Bionicle                           449
 Town                               436
 Basic Set                          428
 Story Books                        422
+
+Root Theme Name Dump: 
+136                           4 Juniors
+139                         Adventurers
+145                              Agents
+147                          Alpha Team
+319                         Angry Birds
+449                     Animal Crossing
+150                            Aquazone
+116                        Architecture
+157                            Atlantis
+423                              Avatar
+158          Avatar: The Last Airbender
+159                            Belville
+127                              Ben 10
+160                            Bionicle
+469                               Bluey
+163                                Boat
+236                               Books
+466                          Botanicals
+396                      Brick Sketches
+419          BrickLink Designer Program
+323                          Brickheadz
+164            Building Set with People
+118                         Bulk Bricks
+126                                Cars
+76                               Castle
+388       Chinese Traditional Festivals
+14                                 City
+332                             Classic
+238                             Clikits
+265             Collectible Minifigures
+9                               Creator
+497                           Cutelings
+328                 DC Super Hero Girls
+390                                DOTS
+460                     Despicable Me 4
+317                          Dimensions
+234                                Dino
+170             Dino Attack / Dino 2010
+171                           Dinosaurs
+172                           Discovery
+321                              Disney
+446                            Dreamzzz
+242                               Duplo
+483                            Editions
+245               Educational and Dacta
+313                               Elves
+174                           Exo-Force
+177                   FIRST LEGO League
+175                            Fabuland
+176                             Factory
+374                               Forma
+463                            Fortnite
+178                           Freestyle
+235                             Friends
+304                              Fusion
+445                   Gabby's Dollhouse
+387                             Galidor
+240                               Games
+239                                Gear
+320                        Ghostbusters
+115                        Harry Potter
+179                        Hero Factory
+379                         Hidden Side
+182                          Hobby Sets
+183                           Homemaker
+467                  Horizon Adventures
+421                               Icons
+125                       Indiana Jones
+185                Island Xtreme Stunts
+305                             Juniors
+315                      Jurassic World
+488                  KPop Demon Hunters
+409                            LEGO Art
+186                    LEGO Brand Store
+312                      LEGO Exclusive
+299               LEGO Ideas and CUUSOO
+385                      LEGO Originals
+295                    Legends of Chima
+189                            Legoland
+203                      Legoland Parks
+10                        Make & Create
+204              Master Builder Academy
+119                          Mindstorms
+300                           Minecraft
+391                             Minions
+205                           Minitalia
+303                              Mixels
+135                          Model Team
+71                    Modular Buildings
+416                             Modulex
+395                          Monkie Kid
+288                    Monster Fighters
+318                        Nexo Knights
+481                                Nike
+206                               Ninja
+207                             Ninjago
+471                           One Piece
+144                               Other
+372                           Overwatch
+208                     Pharaoh's Quest
+67                              Pirates
+472                             Pokémon
+209                     Power Functions
+210                        Power Miners
+211                               Primo
+311                         Promotional
+212                              Quatro
+41                               Racers
+213                        Rock Raiders
+371                               Scala
+316                          Scooby-Doo
+133                          Sculptures
+92                             Seasonal
+214                       Service Packs
+492                               Shrek
+444                  Sonic The Hedgehog
+46                                Space
+314                     Speed Champions
+417                         Speed Racer
+129               SpongeBob SquarePants
+217                              Sports
+222                           Spybotics
+74                            Star Wars
+382                     Stranger Things
+130                             Studios
+397                     Super Heroes DC
+398                 Super Heroes Marvel
+392                         Super Mario
+165                              System
+0                               Technic
+294        Teenage Mutant Ninja Turtles
+291    The Hobbit and Lord of the Rings
+301                      The LEGO Movie
+461                 The Legend of Zelda
+298                     The Lone Ranger
+357                 The Powerpuff Girls
+223                       Time Cruisers
+12                                 Town
+109                               Train
+384                  Trolls: World Tour
+334                           Unikitty!
+224              Universal Building Set
+290                            Universe
+413                              VIDIYO
+289                         Value Packs
+230                             Vikings
+465                           Wednesday
+231                             Western
+462                              Wicked
+350                                Xtra
+233                                Znap
+
+
+Things to note: 
+Lots of random items returned that are not LEGO sets - need to be cleaned
+duplicates
+junk - anything marked with 0 pieces
+figure out theme split for items 
