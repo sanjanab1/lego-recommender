@@ -8,9 +8,12 @@ import requests
 
 BASE_URL = "https://cdn.rebrickable.com/media/downloads"
 FILES = ["sets.csv","themes.csv"]
-RAW_DIR = PATH(__file__).resolve().parent.parent / "data" / "raw"
+RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 def download(name:str) -> Path: 
+    gz_path = RAW_DIR / f"{name}.gz"
+    out_path = RAW_DIR / name
+    
     print(f"Downloading {name}...")
     resp = requests.get(f"{BASE_URL}/{name}.gz", stream=True, timeout=30)
     resp.raise_for_status()
