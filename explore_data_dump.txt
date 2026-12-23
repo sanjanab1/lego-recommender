@@ -1,0 +1,39 @@
+28,985 sets, 499 themes
+
+        set_num                         name  year  theme_id  num_parts                                            img_url
+0  0003977811-1  Ninjago: Book of Adventures  2022       761          1  https://cdn.rebrickable.com/media/sets/0003977...
+1         001-1                        Gears  1965       756         43  https://cdn.rebrickable.com/media/sets/001-1/1...
+2        0011-2            Town Mini-Figures  1979        67         12  https://cdn.rebrickable.com/media/sets/0011-2/...
+3        0011-3   Castle 2 for 1 Bonus Offer  1987       199          0  https://cdn.rebrickable.com/media/sets/0011-3/...
+4        0012-1           Space Mini-Figures  1979       143         12  https://cdn.rebrickable.com/media/sets/0012-1/... 
+
+Piece counts:
+ count    28985.000000
+mean       163.230257
+std        448.416880
+min          0.000000
+25%          0.000000
+50%         22.000000
+75%        126.000000
+max      12060.000000
+Name: num_parts, dtype: float64 
+
+Sets with 0 parts: 8713
+
+Top themes:
+ name_theme
+Star Wars                         1095
+Bags, Totes, & Luggage            1014
+Technic                            969
+Key Chain                          861
+Stationery and Office Supplies     857
+Friends                            721
+Clothing & Footwear                715
+Houseware                          677
+Gear                               667
+Ninjago                            665
+Activity Books with LEGO Parts     480
+Bionicle                           449
+Town                               436
+Basic Set                          428
+Story Books                        422
