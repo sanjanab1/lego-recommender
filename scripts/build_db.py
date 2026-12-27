@@ -1,3 +1,39 @@
+import sqlite3
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "data" / "raw"
+DB_PATH = ROOT / "data" / "lego.db"
+
+MIN_PARTS = 50
+EXCLUDED_ROOT_THEMES = {
+    # Fill in from the root-theme list you printed
+    "Gear", "Books", "Key Chains", "Collectible Minifigures",
+    "Supplemental", "Service Packs", "Bulk Bricks", "Magnets",
+}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sets (
+    set_num     TEXT PRIMARY KEY,
+    name        TEXT NOT NULL,
+    year        INTEGER NOT NULL,
+    theme_id    INTEGER NOT NULL,
+    theme_name  TEXT NOT NULL,
+    root_theme  TEXT NOT NULL,
+    num_parts   INTEGER NOT NULL,
+    img_url     TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS comparisons (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    winner      TEXT NOT NULL REFERENCES sets(set_num),
+    loser       TEXT NOT NULL REFERENCES sets(set_num),
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
 def add_root_themes(themes: pd.DataFrame) -> pd.DataFrame:
     """Walk each theme's parent chain up to its top-level theme."""
     parent = dict(zip(themes["id"], themes["parent_id"]))
@@ -41,3 +77,21 @@ def dedupe_versions(df: pd.DataFrame) -> pd.DataFrame:
     df = df.assign(base=parts[0], version=pd.to_numeric(parts[1], errors="coerce"))
     df = df.sort_values("version").drop_duplicates("base", keep="first")
     return df.drop(columns=["base", "version"])
+
+
+def main() -> None:
+    sets = pd.read_csv(RAW_DIR / "sets.csv")
+    themes = add_root_themes(pd.read_csv(RAW_DIR / "themes.csv"))
+    clean = clean_sets(sets, themes)
+
+    columns = ["set_num", "name", "year", "theme_id", "theme_name",
+               "root_theme", "num_parts", "img_url"]
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.executescript(SCHEMA)
+        conn.execute("DELETE FROM sets")
+        clean[columns].to_sql("sets", conn, if_exists="append", index=False)
+    print(f"Wrote {DB_PATH.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
