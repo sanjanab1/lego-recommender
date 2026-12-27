@@ -40,3 +40,20 @@ def get_pair(db: sqlite3.Connection = Depends(get_db)):
     if len(rows) < 2:
         raise HTTPException(500, "Not enough sets in the database")
     return {"a": dict(rows[0]), "b": dict(rows[1])}
+
+@app.post("/vote", status_code=201)
+def vote(v: Vote, db: sqlite3.Connection = Depends(get_db)):
+    if v.winner == v.loser:
+        raise HTTPException(400, "Winner and loser must be different sets")
+
+    found = db.execute(
+        "SELECT COUNT(*) FROM sets WHERE set_num IN (?, ?)", (v.winner, v.loser)
+    ).fetchone()[0]
+    if found != 2:
+        raise HTTPException(404, "Unknown set number")
+
+    cur = db.execute(
+        "INSERT INTO comparisons (winner, loser) VALUES (?, ?)", (v.winner, v.loser)
+    )
+    db.commit()
+    return {"id": cur.lastrowid, "total_votes": count_votes(db)}
