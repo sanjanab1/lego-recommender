@@ -31,3 +31,12 @@ class Pair(BaseModel):
 class Vote(BaseModel):
     winner: str
     loser: str
+
+@app.get("/pair", response_model=Pair)
+def get_pair(db: sqlite3.Connection = Depends(get_db)):
+    rows = db.execute(
+        f"SELECT {SET_COLUMNS} FROM sets ORDER BY RANDOM() LIMIT 2"
+    ).fetchall()
+    if len(rows) < 2:
+        raise HTTPException(500, "Not enough sets in the database")
+    return {"a": dict(rows[0]), "b": dict(rows[1])}
