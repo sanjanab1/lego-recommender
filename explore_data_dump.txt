@@ -207,3 +207,21 @@ Changes after cleaning + building database:
   -   292  duplicate versions
 10,193 sets kept
 Wrote data/lego.db
+
+`sqlite3 data/lego.db "SELECT root_theme, COUNT(*) FROM sets GROUP BY root_theme ORDER BY 2 DESC LIMIT 15;"`
+
+Star Wars|752
+City|608
+Technic|515
+Creator|476
+Friends|431
+Educational and Dacta|407
+Seasonal|373
+Town|354
+Ninjago|350
+Duplo|328
+Super Heroes Marvel|289
+Disney|243
+Promotional|216
+Brickheadz|196
+Space|181
