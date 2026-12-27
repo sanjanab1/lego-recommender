@@ -197,3 +197,13 @@ Lots of random items returned that are not LEGO sets - need to be cleaned
 duplicates
 junk - anything marked with 0 pieces
 figure out theme split for items 
+
+
+Changes after cleaning + building database: 
+28,985 sets to start
+  - 9,846  excluded themes
+  - 8,443  < 50 parts
+  -   211  no image
+  -   292  duplicate versions
+10,193 sets kept
+Wrote data/lego.db
