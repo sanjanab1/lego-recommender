@@ -1,0 +1,5 @@
+Rule	Why
+Drop sets whose root theme is in an exclusion list (Gear, Books, Key Chains, etc.)	| Not buildable
+Drop num_parts < 50	| Removes polybags, tiny promos and leftover junk
+Drop rows with no img_url |	The voting page needs a picture
+Keep one version per base set number |	75192-1 and 75192-2 would be duplicate pairs
