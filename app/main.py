@@ -57,3 +57,11 @@ def vote(v: Vote, db: sqlite3.Connection = Depends(get_db)):
     )
     db.commit()
     return {"id": cur.lastrowid, "total_votes": count_votes(db)}
+
+@app.get("/stats")
+def stats(db: sqlite3.Connection = Depends(get_db)):
+    return {"total_votes": count_votes(db)}
+
+
+def count_votes(db: sqlite3.Connection) -> int:
+    return db.execute("SELECT COUNT(*) FROM comparisons").fetchone()[0]
