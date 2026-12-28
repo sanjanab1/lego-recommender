@@ -65,3 +65,10 @@ def stats(db: sqlite3.Connection = Depends(get_db)):
 
 def count_votes(db: sqlite3.Connection) -> int:
     return db.execute("SELECT COUNT(*) FROM comparisons").fetchone()[0]
+
+#if no api route matched, serve a file
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
