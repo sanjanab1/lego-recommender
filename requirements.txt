@@ -2,3 +2,5 @@ pandas
 requests
 fastapi
 uvicorn[standard]
+numpy 
+scikit-learn
