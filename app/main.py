@@ -71,4 +71,22 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+
+#ELO endpoint 
+
+from app.data import load_sets, load_votes
+from app.elo import elo_ratings
+
+
+@app.get("/leaderboard")
+def leaderboard(limit: int = 20, db: sqlite3.Connection = Depends(get_db)):
+    sets, votes = load_sets(db), load_votes(db)
+    ratings = elo_ratings(votes).sort_values(["rating", "games"], ascending=False)
+    top = ratings.head(limit).join(sets)
+    return top.reset_index(names="set_num").to_dict("records")
+
+
+
+
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
